@@ -1,0 +1,8 @@
+data:
+  raw_path: data/raw/Telco-Customer-Churn.csv
+  splits_dir: data/splits
+split:
+  test_size: 0.2
+  random_state: 42
+tracking:
+  experiment_name: Customer-Churn-Prediction

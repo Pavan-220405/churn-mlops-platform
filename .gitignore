@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.env
+data/splits/*.csv
+data/processed/*
+mlflow.db*
+mlflow_store/
+mlruns/
+mlartifacts/
+
+data/raw/*.csv
