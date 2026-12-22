@@ -1,0 +1,18 @@
+logistic_regression:
+  random_state: 42
+  cv_folds: 5
+  optuna_trials: 20
+  max_iter: 2000
+svm:
+  random_state: 42
+  cv_folds: 5
+  optuna_trials: 20
+  max_iter: 10000
+random_forest:
+  random_state: 42
+  cv_folds: 5
+  optuna_trials: 20
+xgboost:
+  random_state: 42
+  cv_folds: 5
+  optuna_trials: 20
