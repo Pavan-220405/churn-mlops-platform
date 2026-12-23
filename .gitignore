@@ -10,5 +10,6 @@ mlflow.db*
 mlflow_store/
 mlruns/
 mlartifacts/
+deployment/model/
 
 data/raw/*.csv
