@@ -14,7 +14,6 @@ from fastapi import FastAPI, Request
 from mlflow import MlflowClient
 
 from api.schemas import CustomerInput, ModelInfo, PredictionResponse
-from src.tracking.mlflow_config import local_tracking_uri
 
 
 @dataclass
@@ -34,6 +33,8 @@ def load_registered_model() -> LoadedModel:
         if not 0 <= info.threshold <= 1:
             raise ValueError("Model prediction threshold must be between 0 and 1")
         return LoadedModel(mlflow.sklearn.load_model(str(directory)), info)
+    from src.tracking.mlflow_config import local_tracking_uri
+
     mlflow.set_tracking_uri(os.getenv("MLFLOW_TRACKING_URI") or local_tracking_uri())
     name = os.getenv("MODEL_NAME", "Customer-Churn-XGBoost")
     version = os.getenv("MODEL_VERSION", "1")

@@ -19,6 +19,7 @@ from src.models.svm import build_svm
 from src.models.train import build_logistic_model
 from src.models.tree_models import build_tree_model
 from src.tracking.mlflow_config import configure_tracking, experiment_name
+from src.tracking.model_code import inference_code_path
 from src.utils.config import PROJECT_ROOT, load_config
 
 
@@ -132,6 +133,7 @@ def select_and_evaluate():
             (folder / "selection.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
             ranking.to_csv(folder / "thresholds.csv", index=False)
             mlflow.log_artifacts(str(folder), artifact_path="selection")
-        mlflow.sklearn.log_model(model, name="model", serialization_format="cloudpickle",
-                                 code_paths=[str(PROJECT_ROOT / "src")])
+        with inference_code_path() as code_path:
+            mlflow.sklearn.log_model(model, name="model", serialization_format="cloudpickle",
+                                     code_paths=[code_path])
         return report, run.info.run_id

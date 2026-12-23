@@ -9,6 +9,7 @@ import mlflow
 import mlflow.sklearn
 import sklearn
 
+from src.tracking.model_code import inference_code_path
 from src.utils.config import PROJECT_ROOT, load_config
 
 
@@ -56,8 +57,9 @@ def log_training_run(name, model, metrics, matrix, params, metadata, *, model_na
                 encoding="utf-8",
             )
             mlflow.log_artifacts(str(directory), artifact_path="evaluation")
-        mlflow.sklearn.log_model(
-            model, name="model", serialization_format="cloudpickle",
-            code_paths=[str(PROJECT_ROOT / "src")],
-        )
+        with inference_code_path() as code_path:
+            mlflow.sklearn.log_model(
+                model, name="model", serialization_format="cloudpickle",
+                code_paths=[code_path],
+            )
         return run.info.run_id
